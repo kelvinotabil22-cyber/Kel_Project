@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}{{ community.name }} — FindIt{% endblock %}
+{% block content %}
+<section class="hero compact">
+  <p class="eyebrow">COMMUNITY SPACE</p>
+  <h1>{{ community.name }}</h1>
+  <p class="muted">Browse lost and found reports shared by this community.</p>
+  <a class="button" href="{{ url_for('create_report', slug=community.slug) }}">Create a report</a>
+</section>
+<form class="filters" method="get">
+  <input name="q" value="{{ q }}" placeholder="Search item, description or location">
+  <select name="type">
+    <option value="">All reports</option>
+    <option value="Lost" {% if selected_type == 'Lost' %}selected{% endif %}>Lost</option>
+    <option value="Found" {% if selected_type == 'Found' %}selected{% endif %}>Found</option>
+  </select>
+  <select name="category">
+    <option value="">All categories</option>
+    {% for c in ['Electronics', 'Bags', 'Keys', 'Cards & IDs', 'Clothing', 'Books', 'Other'] %}
+      <option value="{{ c }}" {% if selected_category == c %}selected{% endif %}>{{ c }}</option>
+    {% endfor %}
+  </select>
+  <button class="button dark" type="submit">Search</button>
+</form>
+<div class="section-heading">
+  <div><p class="eyebrow">COMMUNITY BOARD</p><h2>Recent reports</h2></div>
+  <span class="count">{{ items|length }} open</span>
+</div>
+{% if items %}
+<div class="item-grid">
+  {% for item in items %}
+  <a class="item-card" href="{{ url_for('report_detail', slug=community.slug, report_id=item.id) }}">
+    {% if item.image_filename %}
+      <img class="item-image" src="{{ url_for('static', filename='uploads/' + item.image_filename) }}" alt="Photo of {{ item.title }}">
+    {% else %}
+      <div class="image-placeholder">FindIt</div>
+    {% endif %}
+    <div class="card-body">
+      <span class="tag {{ item.report_type|lower }}">{{ item.report_type }}</span>
+      <h3>{{ item.title }}</h3>
+      <p class="muted">{{ item.category }} · {{ item.location }}</p>
+      <p class="card-date">{{ item.incident_date }}</p>
+    </div>
+  </a>
+  {% endfor %}
+</div>
+{% else %}
+<div class="empty-state"><h3>No open reports yet</h3><p>Be the first to add a lost or found item to this community.</p></div>
+{% endif %}
+{% endblock %}
