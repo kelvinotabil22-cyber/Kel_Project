@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}FindIt — Choose your community{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="eyebrow">A COMMUNITY LOST-AND-FOUND PLATFORM</p>
+  <h1>Lost something?<br>Start with your community.</h1>
+  <p class="muted">FindIt gives schools, churches, workplaces, neighbourhoods and event teams a shared place to report and recover belongings.</p>
+</section>
+<div class="section-heading">
+  <div><p class="eyebrow">GET STARTED</p><h2>Choose a community</h2></div>
+  <span class="count">{{ communities|length }} demo spaces</span>
+</div>
+<div class="community-grid">
+  {% for c in communities %}
+  <a class="community-card" href="{{ url_for('community_home', slug=c.slug) }}">
+    <span class="community-icon">⌂</span>
+    <h3>{{ c.name }}</h3>
+    <p class="muted">{{ c.description }}</p>
+    <span class="text-link">Open community →</span>
+  </a>
+  {% endfor %}
+</div>
+<p class="small-muted note">These are sample spaces for development. Community registration and administrator approval will be added in a later stage.</p>
+{% endblock %}
