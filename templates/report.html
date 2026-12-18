@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Create a report — {{ community.name }}{% endblock %}
+{% block content %}
+<div class="form-wrap">
+  <a class="back-link" href="{{ url_for('community_home', slug=community.slug) }}">← Back to {{ community.name }}</a>
+  <p class="eyebrow">COMMUNITY REPORT</p>
+  <h1>Create a report</h1>
+  <p class="muted">Your report will only appear in {{ community.name }}.</p>
+  <form class="report-form" method="post" enctype="multipart/form-data">
+    <label>What are you reporting?
+      <select name="report_type" required>
+        <option value="Lost">I lost an item</option>
+        <option value="Found">I found an item</option>
+      </select>
+    </label>
+    <label>Item name<input name="title" maxlength="80" placeholder="e.g. Black backpack" required></label>
+    <label>Category
+      <select name="category" required>
+        <option value="">Choose a category</option>
+        {% for c in ['Electronics', 'Bags', 'Keys', 'Cards & IDs', 'Clothing', 'Books', 'Other'] %}
+          <option>{{ c }}</option>
+        {% endfor %}
+      </select>
+    </label>
+    <label>Description
+      <textarea name="description" rows="4" maxlength="1000" placeholder="Describe identifying features. Do not include passwords or private ID numbers." required></textarea>
+    </label>
+    <label>Where was it lost or found?<input name="location" maxlength="120" placeholder="e.g. Main hall, near the entrance" required></label>
+    <label>Date<input type="date" name="incident_date" value="{{ today }}" required></label>
+    <label>Your contact email <span class="small-muted">(not shown on the public listing)</span>
+      <input type="email" name="contact_email" maxlength="254" placeholder="you@example.com" required>
+    </label>
+    <label>Photo <span class="small-muted">(optional, max 5 MB)</span>
+      <input type="file" name="image" accept=".jpg,.jpeg,.png,.webp">
+    </label>
+    <button class="button dark full" type="submit">Publish report</button>
+  </form>
+</div>
+{% endblock %}
